@@ -2,17 +2,11 @@ package tmdb
 
 import (
 	"errors"
-	apiClient "flickpick-api/internal/api-client"
 	"flickpick-api/internal/models"
 	"fmt"
 )
 
-type Tmdb struct {
-	Client  apiClient.Client
-	TmdbUrl string
-}
-
-func (tmdb *Tmdb) GetTmdbMediaItemDetails(imdbId, mediaItemType string) (error, *models.MediaItem) {
+func (tmdbService *TmdbService) GetTmdbMediaItemDetails(imdbId, mediaItemType string) (error, *models.MediaItem) {
 
 	if mediaItemType != "movie" && mediaItemType != "tv" {
 		return errors.New("invalid media item type"), nil
@@ -20,7 +14,7 @@ func (tmdb *Tmdb) GetTmdbMediaItemDetails(imdbId, mediaItemType string) (error, 
 
 	var response FindResponse
 
-	err := tmdb.Client.Get(fmt.Sprintf("%vfind/%v?external_source=imdb_id&language=en-US", tmdb.TmdbUrl, imdbId), &response)
+	err := tmdbService.Client.Get(fmt.Sprintf("%vfind/%v?external_source=imdb_id&language=en-US", tmdbService.TmdbUrl, imdbId), &response)
 
 	if err != nil {
 		return err, nil

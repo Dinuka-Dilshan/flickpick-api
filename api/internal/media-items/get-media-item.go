@@ -1,23 +1,23 @@
-package main
+package mediaitems
 
 import (
 	"flickpick-api/internal/models"
-	"fmt"
+	"log/slog"
 	"sync"
 )
 
-type result struct {
-	provider string //imdb or tmdb
-	item     *models.MediaItem
-	error    error
-}
+func (mediaItemService *MediaItemService) GetMediaItemDetails(imdbId, mediaItemType string) (*models.MediaItem, []error) {
 
-func (api *Api) getMediaItemDetails(imdbId, mediaItemType string) (*models.MediaItem, []error) {
+	type result struct {
+		provider string //imdb or tmdb
+		item     *models.MediaItem
+		error    error
+	}
 
 	resultChannel := make(chan result, 2)
 	var wg sync.WaitGroup
 	wg.Go(func() {
-		err, item := api.tmdbClient.GetTmdbMediaItemDetails(imdbId, mediaItemType)
+		err, item := mediaItemService.TmdbClient.GetTmdbMediaItemDetails(imdbId, mediaItemType)
 
 		resultChannel <- result{
 			provider: "tmdb",
@@ -27,7 +27,7 @@ func (api *Api) getMediaItemDetails(imdbId, mediaItemType string) (*models.Media
 	})
 
 	wg.Go(func() {
-		err, item := api.imdbClient.GetImdbMediaItemDetails(imdbId)
+		err, item := mediaItemService.ImdbClient.GetImdbMediaItemDetails(imdbId)
 
 		resultChannel <- result{
 			provider: "imdb",
@@ -44,7 +44,7 @@ func (api *Api) getMediaItemDetails(imdbId, mediaItemType string) (*models.Media
 
 	for result := range resultChannel {
 		if result.error != nil {
-			fmt.Print(result.error)
+			slog.Error(result.error.Error())
 			errors = append(errors, result.error)
 			continue
 		}

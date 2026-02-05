@@ -6,7 +6,7 @@ import (
 	"flickpick-api/internal/utils"
 )
 
-func (imdb *Imdb) GetImdbMediaItemDetails(imdbId string) (error, *models.MediaItem) {
+func (imdbService *ImdbService) GetImdbMediaItemDetails(imdbId string) (error, *models.MediaItem) {
 
 	query := `query GetTitle($id: ID!) {
 				title(id: $id) {
@@ -122,8 +122,8 @@ func (imdb *Imdb) GetImdbMediaItemDetails(imdbId string) (error, *models.MediaIt
 		}{ID: imdbId},
 	}
 
-	err := imdb.Client.Post(
-		imdb.GraphqlUrl,
+	err := imdbService.Client.Post(
+		imdbService.GraphqlUrl,
 		payload,
 		&response,
 	)
@@ -167,7 +167,7 @@ func (imdb *Imdb) GetImdbMediaItemDetails(imdbId string) (error, *models.MediaIt
 		ReleaseYear:     &item.ReleaseYear.Year,
 		RunTime:         &item.Runtime.Seconds,
 		Cast:            make([]models.MediaItemPerson, 0, len(item.Cast.Edges)),
-		MoreLikeThis:    make([]models.MiniMediaItem, 0, len(item.MoreLikeThisTitles.Edges)),
+		MoreLikeThis:    make([]models.MoreLikeThis, 0, len(item.MoreLikeThisTitles.Edges)),
 	}
 
 	//Generes
@@ -200,7 +200,7 @@ func (imdb *Imdb) GetImdbMediaItemDetails(imdbId string) (error, *models.MediaIt
 			moreLikeThisItemTitleType = models.MediaTypeMovie
 		}
 
-		mediaItem.MoreLikeThis = append(mediaItem.MoreLikeThis, models.MiniMediaItem{
+		mediaItem.MoreLikeThis = append(mediaItem.MoreLikeThis, models.MoreLikeThis{
 			ID:        moreLikeThisItem.ID,
 			Poster:    moreLikeThisItem.PrimaryImage.URL,
 			Title:     moreLikeThisItem.TitleText.Text,

@@ -4,6 +4,7 @@ import (
 	"context"
 	apiClient "flickpick-api/internal/api-client"
 	"flickpick-api/internal/imdb"
+	mediaitems "flickpick-api/internal/media-items"
 	"flickpick-api/internal/models"
 	"flickpick-api/internal/tmdb"
 	"os"
@@ -12,27 +13,27 @@ import (
 	"github.com/aws/aws-lambda-go/lambda"
 )
 
-var api Api
+var mediaItemService mediaitems.MediaItemService
 
 func init() {
 	tmdbApiKey := os.Getenv("TMDB_API_KEY")
 
 	client := apiClient.CreateApiClient(tmdbApiKey)
 
-	api = Api{
-		imdbClient: imdb.Imdb{
+	mediaItemService = mediaitems.MediaItemService{
+		ImdbClient: imdb.ImdbService{
 			Client:     *client,
 			GraphqlUrl: "https://caching.graphql.imdb.com/",
 			SearchUrl:  "https://v3.sg.media-imdb.com/suggestion/",
 		},
-		tmdbClient: tmdb.Tmdb{
+		TmdbClient: tmdb.TmdbService{
 			Client:  *client,
 			TmdbUrl: "https://api.themoviedb.org/3/",
 		},
 	}
 }
 
-func handleRequest(ctx context.Context, request events.APIGatewayV2HTTPRequest) (events.APIGatewayV2HTTPResponse, error) {
+var handleRequest models.AwsLAmbdaFunction = func(ctx context.Context, request events.APIGatewayV2HTTPRequest) (events.APIGatewayV2HTTPResponse, error) {
 
 	mediaType, mediaTypeOk := request.PathParameters["mediaType"]
 	if !mediaTypeOk || (mediaType != "tv" && mediaType != "movie") {
@@ -45,7 +46,7 @@ func handleRequest(ctx context.Context, request events.APIGatewayV2HTTPRequest) 
 		return models.CreateApiErrorResponse("Invalid id", 400), nil
 	}
 
-	item, errors := api.getMediaItemDetails(id, mediaType)
+	item, errors := mediaItemService.GetMediaItemDetails(id, mediaType)
 
 	if len(errors) > 1 {
 		return models.CreateApiErrorResponse("Unknown error occured", 500), nil

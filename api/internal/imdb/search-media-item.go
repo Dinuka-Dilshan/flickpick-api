@@ -3,21 +3,23 @@ package imdb
 import (
 	"flickpick-api/internal/models"
 	"fmt"
+	"log/slog"
 )
 
-func (imdb *Imdb) SearchMediaItem(query string) ([]models.MiniMediaItem, error) {
+func (imdbService *ImdbService) SearchMediaItem(query string) ([]models.SearchMediaItemResult, error) {
 
 	//https://v3.sg.media-imdb.com/suggestion/h/harry.json
-	url := fmt.Sprintf("%v%c/%v.json", imdb.SearchUrl, query[0], query)
+	url := fmt.Sprintf("%v%c/%v.json", imdbService.SearchUrl, query[0], query)
 
 	var response ImdbSearchResponse
 
-	err := imdb.Client.Get(url, &response)
+	err := imdbService.Client.Get(url, &response)
 	if err != nil {
+		slog.Error(err.Error())
 		return nil, err
 	}
 
-	searchResponse := make([]models.MiniMediaItem, 0, 5)
+	searchResponse := make([]models.SearchMediaItemResult, 0, 5)
 
 	for i := range response.D {
 		item := response.D[i]
@@ -31,11 +33,13 @@ func (imdb *Imdb) SearchMediaItem(query string) ([]models.MiniMediaItem, error) 
 			mediaType = models.MediaTypeTv
 		}
 
-		searchResponse = append(searchResponse, models.MiniMediaItem{
+		searchResponse = append(searchResponse, models.SearchMediaItemResult{
 			ID:        item.ID,
 			Title:     item.L,
 			MediaType: mediaType,
-			Poster:    item.I.ImageURL,
+			Artwork: models.Artwork{
+				Poster: item.I.ImageURL,
+			},
 		})
 	}
 

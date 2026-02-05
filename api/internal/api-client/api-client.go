@@ -11,18 +11,18 @@ import (
 )
 
 type Client struct {
-	client     *http.Client
-	tmdbApiKey string
+	client      *http.Client
+	BearerToken string
 }
 
-func CreateApiClient(tmdbApiKey string) *Client {
+func CreateApiClient(bearerToken string) *Client {
 	client := http.Client{
 		Timeout: time.Second * 30,
 	}
 
 	return &Client{
-		client:     &client,
-		tmdbApiKey: tmdbApiKey,
+		client:      &client,
+		BearerToken: bearerToken,
 	}
 }
 
@@ -34,7 +34,9 @@ func (apiClient *Client) Get(url string, jsonRes any) error {
 	}
 
 	request.Header.Add("accept", "application/json")
-	request.Header.Add("Authorization", fmt.Sprintf("Bearer %v", apiClient.tmdbApiKey))
+	if len(apiClient.BearerToken) > 0 {
+		request.Header.Add("Authorization", fmt.Sprintf("Bearer %v", apiClient.BearerToken))
+	}
 
 	response, err := apiClient.client.Do(request)
 
