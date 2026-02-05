@@ -8,14 +8,19 @@
     "build": "tsc",
     "watch": "tsc -w",
     "test": "jest",
-    "cdk": "cdk"
+    "cdk": "cdk",
+    "build-go": "cd api && mkdir -p build && for dir in cmd/functions/*/; do func_name=$(basename \"$dir\"); GOOS=linux GOARCH=arm64 CGO_ENABLED=0 go build -o build/$func_name/bootstrap -tags lambda.norpc -ldflags=\"-s -w\" \"./cmd/functions/$func_name\"; done",
+    "predeploy": "npm run build-go",
+    "deploy": "npm run predeploy && cdk deploy --all"
   },
   "devDependencies": {
     "@types/jest": "^30",
     "@types/node": "^24.10.1",
+    "aws-cdk": "2.1102.0",
+    "dotenv": "^17.2.3",
+    "esbuild": "^0.27.2",
     "jest": "^30",
     "ts-jest": "^29",
-    "aws-cdk": "2.1102.0",
     "ts-node": "^10.9.2",
     "typescript": "~5.9.3"
   },
