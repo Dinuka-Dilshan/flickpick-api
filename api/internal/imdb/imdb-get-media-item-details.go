@@ -1,7 +1,6 @@
 package imdb
 
 import (
-	"errors"
 	"flickpick-api/internal/models"
 	"flickpick-api/internal/utils"
 )
@@ -133,7 +132,7 @@ func (imdbService *ImdbService) GetImdbMediaItemDetails(imdbId string) (error, *
 	}
 
 	if response.Data.Title == nil {
-		return errors.New("Cannot find item"), nil
+		return utils.NoItemsFound, nil
 	}
 
 	item := response.Data.Title
@@ -182,7 +181,7 @@ func (imdbService *ImdbService) GetImdbMediaItemDetails(imdbId string) (error, *
 		mediaItem.Cast = append(mediaItem.Cast, models.MediaItemPerson{
 			Name:     person.Name.NameText.Text,
 			Id:       person.Name.ID,
-			PhotoUrl: person.Name.PrimaryImage.URL,
+			PhotoUrl: utils.GetImageUrl(person.Name.PrimaryImage.URL, 300),
 		})
 	}
 
@@ -202,7 +201,7 @@ func (imdbService *ImdbService) GetImdbMediaItemDetails(imdbId string) (error, *
 
 		mediaItem.MoreLikeThis = append(mediaItem.MoreLikeThis, models.MoreLikeThis{
 			ID:        moreLikeThisItem.ID,
-			Poster:    moreLikeThisItem.PrimaryImage.URL,
+			Poster:    utils.GetImageUrl(moreLikeThisItem.PrimaryImage.URL, 300),
 			Title:     moreLikeThisItem.TitleText.Text,
 			MediaType: moreLikeThisItemTitleType,
 		})

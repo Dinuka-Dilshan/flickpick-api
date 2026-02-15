@@ -2,12 +2,15 @@ package main
 
 import (
 	"context"
+	"errors"
 	apiClient "flickpick-api/internal/api-client"
 	"flickpick-api/internal/imdb"
 	mediaitems "flickpick-api/internal/media-items"
 	"flickpick-api/internal/models"
 	"flickpick-api/internal/tmdb"
+	"flickpick-api/internal/utils"
 	"os"
+	"slices"
 
 	"github.com/aws/aws-lambda-go/events"
 	"github.com/aws/aws-lambda-go/lambda"
@@ -46,9 +49,15 @@ var handleRequest models.AwsLAmbdaFunction = func(ctx context.Context, request e
 		return models.CreateApiErrorResponse("Invalid id", 400), nil
 	}
 
-	item, errors := mediaItemService.GetMediaItemDetails(id, mediaType)
+	item, mediaErrors := mediaItemService.GetMediaItemDetails(id, mediaType)
 
-	if len(errors) > 1 {
+	if len(mediaErrors) > 1 {
+		if slices.ContainsFunc(mediaErrors, func(err error) bool {
+			return errors.Is(err, utils.NoItemsFound)
+		}) {
+			return models.CreateApiErrorResponse("No items found", 404), nil
+		}
+
 		return models.CreateApiErrorResponse("Unknown error occured", 500), nil
 	}
 

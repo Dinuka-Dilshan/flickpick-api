@@ -2,6 +2,7 @@ package imdb
 
 import (
 	"flickpick-api/internal/models"
+	"flickpick-api/internal/utils"
 	"fmt"
 	"log/slog"
 )
@@ -38,7 +39,7 @@ func (imdbService *ImdbService) SearchMediaItem(query string) ([]models.SearchMe
 			Title:     item.L,
 			MediaType: mediaType,
 			Artwork: models.Artwork{
-				Poster: item.I.ImageURL,
+				Poster: utils.GetImageUrl(item.I.ImageURL, 300),
 			},
 		})
 	}

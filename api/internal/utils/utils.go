@@ -38,3 +38,18 @@ func FormatNumber(num int) string {
 	return fmt.Sprintf("%vM", valString)
 
 }
+
+func GetImageUrl(url string, size int) string {
+
+	if url == "" {
+		return ""
+	}
+
+	imageUrlSplits := strings.Split(url, "@._V1_")
+
+	if len(imageUrlSplits) == 1 {
+		return url
+	}
+
+	return fmt.Sprintf("%v@._V1_FMjpg_UX%v_.jpg", imageUrlSplits[0], size)
+}

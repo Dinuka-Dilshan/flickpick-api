@@ -3,6 +3,7 @@ package tmdb
 import (
 	"errors"
 	"flickpick-api/internal/models"
+	"flickpick-api/internal/utils"
 	"fmt"
 )
 
@@ -23,7 +24,7 @@ func (tmdbService *TmdbService) GetTmdbMediaItemDetails(imdbId, mediaItemType st
 	if mediaItemType == "movie" {
 
 		if len(response.MovieResults) == 0 {
-			return errors.New("Cannot find movie"), nil
+			return utils.NoItemsFound, nil
 		}
 
 		item := response.MovieResults[0]
@@ -46,7 +47,7 @@ func (tmdbService *TmdbService) GetTmdbMediaItemDetails(imdbId, mediaItemType st
 	if mediaItemType == "tv" {
 
 		if len(response.TVResults) == 0 {
-			return errors.New("Cannot find tv"), nil
+			return utils.NoItemsFound, nil
 		}
 
 		item := response.TVResults[0]
