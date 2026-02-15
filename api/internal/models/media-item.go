@@ -43,7 +43,7 @@ type MediaItem struct {
 	Difference      *int              `json:"difference,omitempty"`
 	Certificate     *string           `json:"certificate,omitempty"`
 	ReleaseYear     *int              `json:"releaseYear,omitempty"`
-	RunTime         *int              `json:"runTime,omitempty"`
+	RunTime         string            `json:"runTime,omitempty"`
 	Cast            []MediaItemPerson `json:"cast"`
 	MoreLikeThis    []MoreLikeThis    `json:"moreLikeThis"`
 }

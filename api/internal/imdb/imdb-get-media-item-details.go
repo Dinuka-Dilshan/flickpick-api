@@ -164,7 +164,7 @@ func (imdbService *ImdbService) GetImdbMediaItemDetails(imdbId string) (error, *
 		Difference:      &item.MeterRanking.RankChange.Difference,
 		Certificate:     &item.Certificate.Rating,
 		ReleaseYear:     &item.ReleaseYear.Year,
-		RunTime:         &item.Runtime.Seconds,
+		RunTime:         utils.FormstSeconds(item.Runtime.Seconds),
 		Cast:            make([]models.MediaItemPerson, 0, len(item.Cast.Edges)),
 		MoreLikeThis:    make([]models.MoreLikeThis, 0, len(item.MoreLikeThisTitles.Edges)),
 	}

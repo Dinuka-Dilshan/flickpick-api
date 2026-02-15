@@ -3,6 +3,7 @@ package utils
 import (
 	"fmt"
 	"strings"
+	"time"
 )
 
 func FormatNumber(num int) string {
@@ -52,4 +53,18 @@ func GetImageUrl(url string, size int) string {
 	}
 
 	return fmt.Sprintf("%v@._V1_FMjpg_UX%v_.jpg", imageUrlSplits[0], size)
+}
+
+func FormstSeconds(seconds int) string {
+	duration := time.Duration(seconds) * time.Second
+
+	formatted := duration.String()
+
+	hoursMinutesSeconds := strings.Split(formatted, "h")
+
+	hours := hoursMinutesSeconds[0]
+
+	minutes := strings.Split(hoursMinutesSeconds[1], "m")[0]
+
+	return fmt.Sprintf("%vh %vm", hours,minutes)
 }
