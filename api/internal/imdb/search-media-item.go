@@ -14,7 +14,7 @@ func (imdbService *ImdbService) SearchMediaItem(query string) ([]models.SearchMe
 
 	var response ImdbSearchResponse
 
-	err := imdbService.Client.Get(url, &response)
+	err := imdbService.Client.Get(url, nil, &response)
 	if err != nil {
 		slog.Error(err.Error())
 		return nil, err
@@ -38,9 +38,7 @@ func (imdbService *ImdbService) SearchMediaItem(query string) ([]models.SearchMe
 			ID:        item.ID,
 			Title:     item.L,
 			MediaType: mediaType,
-			Artwork: models.Artwork{
-				Poster: utils.GetImageUrl(item.I.ImageURL, 300),
-			},
+			Poster:    utils.GetImageUrl(item.I.ImageURL, 300),
 		})
 	}
 

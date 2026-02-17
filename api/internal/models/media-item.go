@@ -22,10 +22,10 @@ type MoreLikeThis struct {
 }
 
 type SearchMediaItemResult struct {
-	ID        string  `json:"id"`
-	Title     string  `json:"title"`
-	MediaType string  `json:"mediaType"`
-	Artwork   Artwork `json:"artwork"`
+	ID        string `json:"id"`
+	Title     string `json:"title"`
+	MediaType string `json:"mediaType"`
+	Poster    string `json:"poster"`
 }
 
 type MediaItem struct {

@@ -15,7 +15,14 @@ func (tmdbService *TmdbService) GetTmdbMediaItemDetails(imdbId, mediaItemType st
 
 	var response FindResponse
 
-	err := tmdbService.Client.Get(fmt.Sprintf("%vfind/%v?external_source=imdb_id&language=en-US", tmdbService.TmdbUrl, imdbId), &response)
+	err := tmdbService.Client.Get(
+		fmt.Sprintf("%vfind/%v?external_source=imdb_id&language=en-US",
+			tmdbService.TmdbUrl,
+			imdbId,
+		),
+		nil,
+		&response,
+	)
 
 	if err != nil {
 		return err, nil

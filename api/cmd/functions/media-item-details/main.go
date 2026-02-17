@@ -21,7 +21,7 @@ var mediaItemService mediaitems.MediaItemService
 func init() {
 	tmdbApiKey := os.Getenv("TMDB_API_KEY")
 
-	client := apiClient.CreateApiClient(tmdbApiKey)
+	client := apiClient.CreateApiClient(tmdbApiKey, true)
 
 	mediaItemService = mediaitems.MediaItemService{
 		ImdbClient: imdb.ImdbService{

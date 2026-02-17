@@ -10,6 +10,15 @@ import (
 	"github.com/aws/aws-lambda-go/lambda"
 )
 
+var imdbService *imdb.ImdbService
+
+func init() {
+	imdbService = &imdb.ImdbService{
+		Client:    *apiClient.CreateApiClient("", true),
+		SearchUrl: "https://v3.sg.media-imdb.com/suggestion/",
+	}
+}
+
 var handleRequest models.AwsLAmbdaFunction = func(ctx context.Context, request events.APIGatewayV2HTTPRequest) (events.APIGatewayV2HTTPResponse, error) {
 
 	query, ok := request.QueryStringParameters["q"]
@@ -18,12 +27,7 @@ var handleRequest models.AwsLAmbdaFunction = func(ctx context.Context, request e
 		return models.CreateApiErrorResponse("invalid query", 400), nil
 	}
 
-	imdbClient := &imdb.ImdbService{
-		Client:    *apiClient.CreateApiClient(""),
-		SearchUrl: "https://v3.sg.media-imdb.com/suggestion/",
-	}
-
-	response, err := imdbClient.SearchMediaItem(query)
+	response, err := imdbService.SearchMediaItem(query)
 	if err != nil {
 		return models.CreateApiErrorResponse("unknown error", 500), nil
 	}

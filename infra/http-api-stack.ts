@@ -12,6 +12,7 @@ import { Construct } from "constructs";
 type Props = cdk.StackProps & {
   mediaItemDetailsLambda: lambda.Function;
   searchMediaItemsLambda: lambda.Function;
+  realDebridAuthLambda: lambda.Function;
 };
 
 export class HttpApiStack extends cdk.Stack {
@@ -39,6 +40,12 @@ export class HttpApiStack extends cdk.Stack {
       { payloadFormatVersion: PayloadFormatVersion.VERSION_2_0 },
     );
 
+    const realDebridAuthLambdaIntegration = new HttpLambdaIntegration(
+      "flickpick-real-debrid-auth-lambda-integration",
+      props.realDebridAuthLambda,
+      { payloadFormatVersion: PayloadFormatVersion.VERSION_2_0 },
+    );
+
     api.addRoutes({
       path: "/api/{mediaType}/{id}",
       integration: mediaItemDetailsLambdaIntegration,
@@ -48,6 +55,12 @@ export class HttpApiStack extends cdk.Stack {
     api.addRoutes({
       path: "/api/search",
       integration: searchMediaItemLambdaIntegration,
+      methods: [HttpMethod.GET],
+    });
+
+    api.addRoutes({
+      path: "/api/real-debrid/auth",
+      integration: realDebridAuthLambdaIntegration,
       methods: [HttpMethod.GET],
     });
 

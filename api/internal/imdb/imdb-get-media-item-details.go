@@ -123,6 +123,7 @@ func (imdbService *ImdbService) GetImdbMediaItemDetails(imdbId string) (error, *
 
 	err := imdbService.Client.Post(
 		imdbService.GraphqlUrl,
+		nil,
 		payload,
 		&response,
 	)
@@ -164,7 +165,7 @@ func (imdbService *ImdbService) GetImdbMediaItemDetails(imdbId string) (error, *
 		Difference:      &item.MeterRanking.RankChange.Difference,
 		Certificate:     &item.Certificate.Rating,
 		ReleaseYear:     &item.ReleaseYear.Year,
-		RunTime:         utils.FormstSeconds(item.Runtime.Seconds),
+		RunTime:         utils.FormatSeconds(item.Runtime.Seconds),
 		Cast:            make([]models.MediaItemPerson, 0, len(item.Cast.Edges)),
 		MoreLikeThis:    make([]models.MoreLikeThis, 0, len(item.MoreLikeThisTitles.Edges)),
 	}
