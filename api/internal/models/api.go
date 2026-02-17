@@ -1,6 +1,7 @@
 package models
 
 import (
+	"context"
 	"encoding/json"
 
 	"github.com/aws/aws-lambda-go/events"
@@ -9,6 +10,8 @@ import (
 type ApiErrorMessage struct {
 	Error string `json:"error"`
 }
+
+type AwsLAmbdaFunction func(ctx context.Context, request events.APIGatewayV2HTTPRequest) (events.APIGatewayV2HTTPResponse, error)
 
 var headers map[string]string = map[string]string{"Content-Type": "application/json"}
 

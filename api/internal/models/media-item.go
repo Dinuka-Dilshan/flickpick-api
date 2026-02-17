@@ -14,7 +14,14 @@ type MediaItemPerson struct {
 	PhotoUrl string `json:"photoUrl"`
 }
 
-type MiniMediaItem struct {
+type MoreLikeThis struct {
+	ID        string `json:"id"`
+	Title     string `json:"title"`
+	MediaType string `json:"mediaType"`
+	Poster    string `json:"poster"`
+}
+
+type SearchMediaItemResult struct {
 	ID        string `json:"id"`
 	Title     string `json:"title"`
 	MediaType string `json:"mediaType"`
@@ -36,7 +43,7 @@ type MediaItem struct {
 	Difference      *int              `json:"difference,omitempty"`
 	Certificate     *string           `json:"certificate,omitempty"`
 	ReleaseYear     *int              `json:"releaseYear,omitempty"`
-	RunTime         *int              `json:"runTime,omitempty"`
+	RunTime         string            `json:"runTime,omitempty"`
 	Cast            []MediaItemPerson `json:"cast"`
-	MoreLikeThis    []MiniMediaItem   `json:"moreLikeThis"`
+	MoreLikeThis    []MoreLikeThis    `json:"moreLikeThis"`
 }

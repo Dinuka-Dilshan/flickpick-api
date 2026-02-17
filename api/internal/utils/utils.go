@@ -38,3 +38,42 @@ func FormatNumber(num int) string {
 	return fmt.Sprintf("%vM", valString)
 
 }
+
+func GetImageUrl(url string, size int) string {
+
+	if url == "" {
+		return ""
+	}
+
+	imageUrlSplits := strings.Split(url, "@._V1_")
+
+	if len(imageUrlSplits) == 1 {
+		return url
+	}
+
+	return fmt.Sprintf("%v@._V1_FMjpg_UX%v_.jpg", imageUrlSplits[0], size)
+}
+
+func FormatSeconds(seconds int) string {
+	hours := seconds / 3600
+	minutes := (seconds % 3600) / 60
+
+	if hours == 0 && minutes == 0 {
+		return "0s"
+	}
+
+	time := ""
+
+	if hours != 0 {
+		time = fmt.Sprintf("%dh", hours)
+	}
+
+	if minutes != 0 {
+		if time != "" {
+			time += " "
+		}
+		time += fmt.Sprintf("%dm", minutes)
+	}
+
+	return time
+}

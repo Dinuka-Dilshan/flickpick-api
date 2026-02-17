@@ -1,12 +1,11 @@
 package imdb
 
 import (
-	"errors"
 	"flickpick-api/internal/models"
 	"flickpick-api/internal/utils"
 )
 
-func (imdb *Imdb) GetImdbMediaItemDetails(imdbId string) (error, *models.MediaItem) {
+func (imdbService *ImdbService) GetImdbMediaItemDetails(imdbId string) (error, *models.MediaItem) {
 
 	query := `query GetTitle($id: ID!) {
 				title(id: $id) {
@@ -122,8 +121,9 @@ func (imdb *Imdb) GetImdbMediaItemDetails(imdbId string) (error, *models.MediaIt
 		}{ID: imdbId},
 	}
 
-	err := imdb.Client.Post(
-		imdb.GraphqlUrl,
+	err := imdbService.Client.Post(
+		imdbService.GraphqlUrl,
+		nil,
 		payload,
 		&response,
 	)
@@ -133,7 +133,7 @@ func (imdb *Imdb) GetImdbMediaItemDetails(imdbId string) (error, *models.MediaIt
 	}
 
 	if response.Data.Title == nil {
-		return errors.New("Cannot find item"), nil
+		return utils.NoItemsFound, nil
 	}
 
 	item := response.Data.Title
@@ -165,9 +165,9 @@ func (imdb *Imdb) GetImdbMediaItemDetails(imdbId string) (error, *models.MediaIt
 		Difference:      &item.MeterRanking.RankChange.Difference,
 		Certificate:     &item.Certificate.Rating,
 		ReleaseYear:     &item.ReleaseYear.Year,
-		RunTime:         &item.Runtime.Seconds,
+		RunTime:         utils.FormatSeconds(item.Runtime.Seconds),
 		Cast:            make([]models.MediaItemPerson, 0, len(item.Cast.Edges)),
-		MoreLikeThis:    make([]models.MiniMediaItem, 0, len(item.MoreLikeThisTitles.Edges)),
+		MoreLikeThis:    make([]models.MoreLikeThis, 0, len(item.MoreLikeThisTitles.Edges)),
 	}
 
 	//Generes
@@ -182,7 +182,7 @@ func (imdb *Imdb) GetImdbMediaItemDetails(imdbId string) (error, *models.MediaIt
 		mediaItem.Cast = append(mediaItem.Cast, models.MediaItemPerson{
 			Name:     person.Name.NameText.Text,
 			Id:       person.Name.ID,
-			PhotoUrl: person.Name.PrimaryImage.URL,
+			PhotoUrl: utils.GetImageUrl(person.Name.PrimaryImage.URL, 300),
 		})
 	}
 
@@ -200,9 +200,9 @@ func (imdb *Imdb) GetImdbMediaItemDetails(imdbId string) (error, *models.MediaIt
 			moreLikeThisItemTitleType = models.MediaTypeMovie
 		}
 
-		mediaItem.MoreLikeThis = append(mediaItem.MoreLikeThis, models.MiniMediaItem{
+		mediaItem.MoreLikeThis = append(mediaItem.MoreLikeThis, models.MoreLikeThis{
 			ID:        moreLikeThisItem.ID,
-			Poster:    moreLikeThisItem.PrimaryImage.URL,
+			Poster:    utils.GetImageUrl(moreLikeThisItem.PrimaryImage.URL, 300),
 			Title:     moreLikeThisItem.TitleText.Text,
 			MediaType: moreLikeThisItemTitleType,
 		})
