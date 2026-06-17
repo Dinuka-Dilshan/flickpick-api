@@ -20,7 +20,7 @@
     "strictPropertyInitialization": false,
     "skipLibCheck": true,
     "typeRoots": ["./node_modules/@types"],
-    "types": ["node"],
+    "types": ["node", "jest"],
     "paths": {
       "@lib/*": ["./app/lib/*"],
       "@services/*": ["./app/services/*"],
