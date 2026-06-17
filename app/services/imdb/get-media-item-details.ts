@@ -55,6 +55,11 @@ const GRAPHQL_QUERY = `query GetTitle($id: ID!) {
   }
 }`;
 
+/**
+ * Fetches full title details from the IMDb GraphQL API.
+ * @param imdbId - IMDb title ID (e.g. "tt0944947")
+ * @throws {NoItemsFoundError} if the title does not exist on IMDb
+ */
 export async function getImdbMediaItemDetails(
   imdbId: string,
 ): Promise<MediaItem> {

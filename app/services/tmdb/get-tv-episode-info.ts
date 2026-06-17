@@ -3,6 +3,10 @@ import { TvEpisodeInfo } from "@domain";
 import { appFetch } from "@utils/api-client";
 import { TvSeriesResponse } from "./types";
 
+/**
+ * Fetches the season list for a TV series from TMDB.
+ * @param seriesId - TMDB series ID (not the IMDb ID)
+ */
 export async function getTvEpisodesInfo(
   seriesId: number,
 ): Promise<TvEpisodeInfo[]> {

@@ -9,6 +9,11 @@ import { appFetch } from "@utils/api-client.js";
 import { getImageUrl } from "@utils/format.js";
 
 
+/**
+ * Searches IMDb for movies and TV series matching the query.
+ * Filters out non-movie/tvSeries results (e.g. people, episodes).
+ * @param query - Search string (e.g. "breaking bad")
+ */
 export async function searchMediaItem(
   query: string,
 ): Promise<SearchMediaItemResult[]> {

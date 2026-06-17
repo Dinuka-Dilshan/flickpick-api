@@ -5,6 +5,14 @@ import { appFetch } from "@utils/api-client";
 import { NoItemsFoundError } from "@utils/errors";
 import { getTvEpisodesInfo } from "./get-tv-episode-info";
 
+/**
+ * Fetches media item details from TMDB using an IMDb ID via the /find endpoint.
+ * For TV series, also fetches the season list.
+ * @param imdbId - IMDb title ID used to look up the item in TMDB
+ * @param mediaType - "movie" or "tv"
+ * @throws {NoItemsFoundError} if TMDB returns no matching results
+ * @throws {Error} if mediaType is not "movie" or "tv"
+ */
 export async function getTmdbMediaItemDetails(
   imdbId: string,
   mediaType: string,

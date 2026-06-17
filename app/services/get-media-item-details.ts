@@ -2,6 +2,13 @@ import { getImdbMediaItemDetails } from "@services/imdb/get-media-item-details";
 import { getTmdbMediaItemDetails } from "@services/tmdb/get-media-item-details.js";
 import { MediaItem } from "@domain";
 
+/**
+ * Fetches full media item details by combining IMDb (metadata, cast) and TMDB (backdrop, episodes).
+ * IMDb is the primary source — if it fails, the function throws. TMDB failure is non-fatal.
+ * @param imdbId - IMDb title ID (e.g. "tt0944947")
+ * @param mediaType - "movie" or "tv"
+ * @throws {Error} if the IMDb fetch fails
+ */
 export async function getMediaItemDetails(
   imdbId: string,
   mediaType: string,

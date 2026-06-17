@@ -18,6 +18,13 @@ const MIMIC_HEADERS = {
     "Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Mobile Safari/537.36",
 };
 
+/**
+ * Shared HTTP client for all outbound API calls.
+ * Appends query params, sets a 30s timeout, and throws on non-2xx responses.
+ * `mimicHeaders` spoofs a browser User-Agent for IMDb (which blocks server requests).
+ * `useBearerToken` injects the TMDB_API_KEY from env.
+ * @throws {Error} if the response status is not ok, with the response body as the message
+ */
 export async function appFetch<T>(url: string, options?: Options): Promise<T> {
   const fullUrl = new URL(url);
   const headers = { "Content-Type": "application/json" };
