@@ -5,27 +5,33 @@
     "flickpick-api": "bin/flickpick-api.js"
   },
   "scripts": {
-    "build": "tsc",
+    "build": "tsc && tsc-alias",
     "watch": "tsc -w",
     "test": "jest",
     "cdk": "cdk",
-    "build-go": "cd api && mkdir -p build && for dir in cmd/functions/*/; do func_name=$(basename \"$dir\"); GOOS=linux GOARCH=arm64 CGO_ENABLED=0 go build -o build/$func_name/bootstrap -tags lambda.norpc -ldflags=\"-s -w\" \"./cmd/functions/$func_name\"; done",
-    "predeploy": "npm run build-go",
-    "deploy": "npm run predeploy && cdk deploy --all"
+    "dev": "tsx watch app/index.ts",
+    "start": "node dist/index.js",
+    "build:app": "tsc -p tsconfig.app.json",
+    "deploy": "cdk deploy --all",
+    "destroy": "cdk destroy"
   },
   "devDependencies": {
     "@types/jest": "^30",
-    "@types/node": "^24.10.1",
+    "@types/node": "^24.13.2",
     "aws-cdk": "2.1102.0",
     "dotenv": "^17.2.3",
     "esbuild": "^0.27.2",
     "jest": "^30",
     "ts-jest": "^29",
     "ts-node": "^10.9.2",
+    "tsc-alias": "^1.8.17",
+    "tsx": "^4.19.2",
     "typescript": "~5.9.3"
   },
   "dependencies": {
+    "@hono/node-server": "^1.14.4",
     "aws-cdk-lib": "^2.235.1",
-    "constructs": "^10.0.0"
+    "constructs": "^10.0.0",
+    "hono": "^4.7.11"
   }
 }
