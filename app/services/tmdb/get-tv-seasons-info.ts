@@ -1,15 +1,15 @@
 import { TMDB_URL } from "@services/tmdb/urls";
-import { TvEpisodeInfo } from "@domain";
 import { appFetch } from "@utils/api-client";
 import { TvSeriesResponse } from "./types";
+import { TvSeasonInfo } from "@app/types/tv";
 
 /**
  * Fetches the season list for a TV series from TMDB.
  * @param seriesId - TMDB series ID (not the IMDb ID)
  */
-export async function getTvEpisodesInfo(
+export async function getTvSeasonsInfo(
   seriesId: number,
-): Promise<TvEpisodeInfo[]> {
+): Promise<TvSeasonInfo[]> {
   const response = await appFetch<TvSeriesResponse>(
     `${TMDB_URL}tv/${seriesId}`,
     {

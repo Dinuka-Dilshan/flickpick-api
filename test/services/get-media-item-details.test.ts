@@ -21,12 +21,23 @@ const makeImdbResult = () => ({
 
 const makeTmdbResult = () => ({
   ...makeImdbResult(),
-  artwork: { poster: "https://tmdb.com/poster.jpg", backdrop: "https://tmdb.com/backdrop.jpg" },
-  episodes: [{ name: "Season 1", airDate: "2008-01-20", episodeCount: 7, seasonNumber: 1, poster: null }],
+  artwork: {
+    poster: "https://tmdb.com/poster.jpg",
+    backdrop: "https://tmdb.com/backdrop.jpg",
+  },
+  seasons: [
+    {
+      name: "Season 1",
+      airDate: "2008-01-20",
+      episodeCount: 7,
+      seasonNumber: 1,
+      poster: null,
+    },
+  ],
 });
 
 describe("getMediaItemDetails", () => {
-  it("merges backdrop and episodes from TMDB into IMDb result", async () => {
+  it("merges backdrop and seasons from TMDB into IMDb result", async () => {
     mockGetImdbDetails.mockResolvedValueOnce(makeImdbResult());
     mockGetTmdbDetails.mockResolvedValueOnce(makeTmdbResult());
 
@@ -34,7 +45,7 @@ describe("getMediaItemDetails", () => {
 
     expect(result.title).toBe("Breaking Bad");
     expect(result.artwork.backdrop).toBe("https://tmdb.com/backdrop.jpg");
-    expect(result.episodes).toEqual(makeTmdbResult().episodes);
+    expect(result.seasons).toEqual(makeTmdbResult().seasons);
   });
 
   it("throws when IMDb fetch fails", async () => {
@@ -52,6 +63,6 @@ describe("getMediaItemDetails", () => {
 
     expect(result.title).toBe("Breaking Bad");
     expect(result.artwork.backdrop).toBe("");
-    expect(result.episodes).toBeUndefined();
+    expect(result.seasons).toBeUndefined();
   });
 });

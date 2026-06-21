@@ -1,4 +1,4 @@
-export type TvEpisodeInfo = {
+export type TvSeasonInfo = {
   name: string;
   airDate: string;
   episodeCount: number;

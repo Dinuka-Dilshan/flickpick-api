@@ -1,4 +1,4 @@
-import { TvEpisodeInfo } from "@domain/tv";
+import { TvSeasonInfo } from "@domain/tv";
 
 export const MediaTypeMovie = "movie";
 export const MediaTypeTv = "tv";
@@ -38,5 +38,5 @@ export type MediaItem = {
   runTime?: string;
   cast: MediaItemPerson[];
   moreLikeThis: MoreLikeThis[];
-  episodes?: TvEpisodeInfo[];
+  seasons?: TvSeasonInfo[];
 };

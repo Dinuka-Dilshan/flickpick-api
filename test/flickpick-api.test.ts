@@ -1,7 +1,7 @@
-import app from "../app/app";
 import { getMediaItemDetails } from "@services/get-media-item-details";
 import { searchMediaItem } from "@services/imdb/search-media-item";
 import { NoItemsFoundError } from "@utils/errors";
+import app from "../app/app";
 
 jest.mock("@services/get-media-item-details");
 jest.mock("@services/imdb/search-media-item");
@@ -13,7 +13,10 @@ const mockMediaItem = {
   id: "tt1234567",
   title: "Breaking Bad",
   mediaType: "tv",
-  artwork: { poster: "https://example.com/poster.jpg", backdrop: "https://example.com/backdrop.jpg" },
+  artwork: {
+    poster: "https://example.com/poster.jpg",
+    backdrop: "https://example.com/backdrop.jpg",
+  },
   genres: ["Drama", "Crime"],
   voteCount: "21K",
   cast: [],
@@ -21,7 +24,12 @@ const mockMediaItem = {
 };
 
 const mockSearchResults = [
-  { id: "tt1234567", title: "Breaking Bad", mediaType: "tv", poster: "https://example.com/poster.jpg" },
+  {
+    id: "tt1234567",
+    title: "Breaking Bad",
+    mediaType: "tv",
+    poster: "https://example.com/poster.jpg",
+  },
 ];
 
 describe("GET /api/search", () => {
@@ -74,7 +82,10 @@ describe("GET /api/tv/:id", () => {
 
 describe("GET /api/movie/:id", () => {
   it("returns media item for a valid id", async () => {
-    mockGetMediaItemDetails.mockResolvedValueOnce({ ...mockMediaItem, mediaType: "movie" });
+    mockGetMediaItemDetails.mockResolvedValueOnce({
+      ...mockMediaItem,
+      mediaType: "movie",
+    });
 
     const res = await app.request("/api/movie/tt1234567");
     const json = await res.json();

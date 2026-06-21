@@ -12,7 +12,9 @@ const baseCast = {
         name: {
           id: "nm0005132",
           nameText: { text: "Christian Bale" },
-          primaryImage: { url: "https://m.media-amazon.com/images/actor@._V1_SX300.jpg" },
+          primaryImage: {
+            url: "https://m.media-amazon.com/images/actor@._V1_SX300.jpg",
+          },
         },
       },
     },
@@ -23,10 +25,20 @@ const baseTitle = {
   id: "tt0468569",
   titleText: { text: "The Dark Knight" },
   titleType: { text: "Movie", id: "movie" },
-  primaryImage: { url: "https://m.media-amazon.com/images/poster@._V1_SX300.jpg" },
-  genres: { genres: [{ text: "Action", id: "action" }, { text: "Crime", id: "crime" }] },
+  primaryImage: {
+    url: "https://m.media-amazon.com/images/poster@._V1_SX300.jpg",
+  },
+  genres: {
+    genres: [
+      { text: "Action", id: "action" },
+      { text: "Crime", id: "crime" },
+    ],
+  },
   ratingsSummary: { aggregateRating: 9.0, voteCount: 2800000 },
-  meterRanking: { currentRank: 3, rankChange: { changeDirection: "UP", difference: 1 } },
+  meterRanking: {
+    currentRank: 3,
+    rankChange: { changeDirection: "UP", difference: 1 },
+  },
   plot: { plotText: { plainText: "Batman faces the Joker." } },
   certificate: { rating: "PG-13" },
   releaseYear: { year: 2008 },
@@ -56,7 +68,10 @@ describe("getImdbMediaItemDetails", () => {
   });
 
   it("maps a TV series response correctly", async () => {
-    const tvTitle = { ...baseTitle, titleType: { text: "TV Series", id: "tvSeries" } };
+    const tvTitle = {
+      ...baseTitle,
+      titleType: { text: "TV Series", id: "tvSeries" },
+    };
     mockAppFetch.mockResolvedValueOnce({ data: { title: tvTitle } });
 
     const result = await getImdbMediaItemDetails("tt0903747");
@@ -67,7 +82,9 @@ describe("getImdbMediaItemDetails", () => {
   it("throws NoItemsFoundError when title is null", async () => {
     mockAppFetch.mockResolvedValueOnce({ data: { title: null } });
 
-    await expect(getImdbMediaItemDetails("tt9999999")).rejects.toBeInstanceOf(NoItemsFoundError);
+    await expect(getImdbMediaItemDetails("tt9999999")).rejects.toBeInstanceOf(
+      NoItemsFoundError,
+    );
   });
 
   it("handles null optional fields without throwing", async () => {

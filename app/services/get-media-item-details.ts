@@ -37,9 +37,9 @@ export async function getMediaItemDetails(
   }
 
   if (tmdbResult.status === "fulfilled") {
-    //only get backdrop and episodes info from tmdb
+    //only get backdrop and seasons info from tmdb
     mediaItem.artwork.backdrop = tmdbResult.value.artwork.backdrop;
-    mediaItem.episodes = tmdbResult.value.episodes;
+    mediaItem.seasons = tmdbResult.value.seasons;
   } else {
     console.error("Failed to fetch details from TMDb:", tmdbResult.reason);
   }

@@ -1,3 +1,5 @@
+import env from "./env";
+
 const TIMEOUT_MS = 30_000;
 
 type Options = {
@@ -40,7 +42,7 @@ export async function appFetch<T>(url: string, options?: Options): Promise<T> {
   }
 
   if (options?.useBearerToken) {
-    Object.assign(headers, { Authorization: `Bearer ${process.env.TMDB_API_KEY}` });
+    Object.assign(headers, { Authorization: `Bearer ${env.TMDB_API_KEY}` });
   }
 
   const response = await fetch(fullUrl, {

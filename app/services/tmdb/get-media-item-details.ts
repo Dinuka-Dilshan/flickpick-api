@@ -1,9 +1,9 @@
-import { TMDB_URL } from "@services/tmdb/urls";
-import { FindResponse } from "@services/tmdb/types";
+import { getTvSeasonsInfo } from "@services/tmdb/get-tv-seasons-info";
 import { MediaItem } from "@domain";
+import { FindResponse } from "@services/tmdb/types";
+import { TMDB_URL } from "@services/tmdb/urls";
 import { appFetch } from "@utils/api-client";
 import { NoItemsFoundError } from "@utils/errors";
-import { getTvEpisodesInfo } from "./get-tv-episode-info";
 
 /**
  * Fetches media item details from TMDB using an IMDb ID via the /find endpoint.
@@ -55,7 +55,7 @@ export async function getTmdbMediaItemDetails(
 
   const item = response.tv_results[0];
 
-  const episodes = await getTvEpisodesInfo(item.id);
+  const seasons = await getTvSeasonsInfo(item.id);
 
   return {
     id: imdbId,
@@ -70,6 +70,6 @@ export async function getTmdbMediaItemDetails(
     plot: item.overview,
     cast: [],
     moreLikeThis: [],
-    episodes,
+    seasons: seasons,
   };
 }
