@@ -1,6 +1,6 @@
+import { MediaItem } from "@domain";
 import { getImdbMediaItemDetails } from "@services/imdb/get-media-item-details";
 import { getTmdbMediaItemDetails } from "@services/tmdb/get-media-item-details.js";
-import { MediaItem } from "@domain";
 
 /**
  * Fetches full media item details by combining IMDb (metadata, cast) and TMDB (backdrop, episodes).
@@ -18,31 +18,18 @@ export async function getMediaItemDetails(
     getTmdbMediaItemDetails(imdbId, mediaType),
   ]);
 
-  let mediaItem: MediaItem = {
-    id: "",
-    title: "",
-    mediaType: "",
-    artwork: { poster: "", backdrop: "" },
-    genres: [],
-    voteCount: "",
-    cast: [],
-    moreLikeThis: [],
-  };
-
-  if (imdbResult.status === "fulfilled") {
-    mediaItem = imdbResult.value;
-  } else {
+  if (imdbResult.status === "rejected") {
     console.error("Failed to fetch details from IMDb:", imdbResult.reason);
     throw new Error("Failed to fetch media item details");
   }
 
   if (tmdbResult.status === "fulfilled") {
     //only get backdrop and seasons info from tmdb
-    mediaItem.artwork.backdrop = tmdbResult.value.artwork.backdrop;
-    mediaItem.seasons = tmdbResult.value.seasons;
+    imdbResult.value.artwork.backdrop = tmdbResult.value.artwork.backdrop;
+    imdbResult.value.seasons = tmdbResult.value.seasons;
   } else {
     console.error("Failed to fetch details from TMDb:", tmdbResult.reason);
   }
 
-  return mediaItem;
+  return imdbResult.value;
 }
