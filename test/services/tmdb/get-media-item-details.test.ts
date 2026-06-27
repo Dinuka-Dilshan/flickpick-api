@@ -45,10 +45,10 @@ const tvFindFixture = {
 const mockEpisodes = [
   {
     name: "Season 1",
-    airDate: "2011-04-17",
     episodeCount: 10,
     seasonNumber: 1,
     poster: null,
+    episodes: [],
   },
 ];
 
