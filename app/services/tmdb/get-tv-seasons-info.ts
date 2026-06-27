@@ -1,7 +1,7 @@
+import { TvSeasonInfo } from "@app/types/tv";
 import { TMDB_URL } from "@services/tmdb/urls";
 import { appFetch } from "@utils/api-client";
-import { TvSeriesResponse } from "./types";
-import { TvSeasonInfo } from "@app/types/tv";
+import { TvSeriesResponse, TvSeriesResponseWithFullEpisodeInfo } from "./types";
 
 /**
  * Fetches the season list for a TV series from TMDB.
@@ -18,13 +18,44 @@ export async function getTvSeasonsInfo(
     },
   );
 
-  return response.seasons.map((season) => ({
-    name: season.name,
-    airDate: season.air_date,
-    episodeCount: season.episode_count,
-    seasonNumber: season.season_number,
-    poster: season.poster_path
-      ? `https://image.tmdb.org/t/p/original${season.poster_path}`
-      : null,
-  }));
+  const appendToResponse = response.seasons
+    .map((season) => `season/${season.season_number}`)
+    .join(",");
+
+  const responseWithEpisodeInfo =
+    await appFetch<TvSeriesResponseWithFullEpisodeInfo>(
+      `${TMDB_URL}tv/${seriesId}`,
+      {
+        useBearerToken: true,
+        queryString: {
+          language: "en-US",
+          append_to_response: appendToResponse,
+        },
+      },
+    );
+
+  const seasonInfo: TvSeasonInfo[] = [];
+
+  Object.entries(responseWithEpisodeInfo).forEach(([key, info]) => {
+    if (key.startsWith("season/")) {
+      seasonInfo.push({
+        episodeCount: info.episodes.length,
+        episodes: info.episodes.map((episode) => ({
+          episodeNumber: episode.episode_number,
+          name: episode.name,
+          overview: episode.overview,
+          poster: episode.still_path
+            ? `https://image.tmdb.org/t/p/original${episode.still_path}`
+            : null,
+        })),
+        name: info.name,
+        poster: info.poster_path
+          ? `https://image.tmdb.org/t/p/original${info.poster_path}`
+          : null,
+        seasonNumber: info.season_number,
+      });
+    }
+  });
+
+  return seasonInfo;
 }
